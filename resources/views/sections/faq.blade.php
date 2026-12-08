@@ -26,7 +26,8 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-header"><h4>Kapan Technical Meeting?</h4><i class="fas fa-chevron-down"></i></div>
-                    <div class="faq-body"><p>Sabtu, 5 September 2026 pukul 09.00 WIB. Dilaksanakan hybrid (luring di SMAN 27 Bandung dan daring). Link akan dibagikan melalui dashboard.</p></div>
+                    <div class="faq-body"><p><del>Sabtu, 5 September 2026</del><br>
+                    Sabtu, 12 September 2026 pukul 09.00 WIB. Dilaksanakan hybrid (luring di SMAN 27 Bandung dan daring). Link akan dibagikan melalui dashboard.</p></div>
                 </div>
             </div>
         </div>

@@ -162,14 +162,13 @@ class ProfileController extends Controller
         | CEK STATUS DAFTAR ULANG TERAKHIR
         |--------------------------------------------------------------------------
         |
-        | Aturan:
-        |
-        | belum ada     -> boleh upload
-        | pending       -> tidak boleh upload lagi
-        | verified      -> terkunci
-        | rejected      -> boleh upload ulang
+        | belum ada -> boleh upload
+        | pending    -> tidak boleh upload lagi
+        | verified   -> terkunci
+        | rejected   -> boleh upload ulang
         |
         */
+
         $latestDaftarUlang = Upload::query()
             ->where('unit_id', $unitId)
             ->where('type', 'daftar_ulang')
@@ -192,10 +191,7 @@ class ProfileController extends Controller
                 );
             }
 
-            /*
-             * Status rejected:
-             * upload ulang diperbolehkan.
-             */
+            // rejected -> boleh upload ulang
         }
 
         $file = $request->file('file');
@@ -205,6 +201,7 @@ class ProfileController extends Controller
         | NAMA FILE
         |--------------------------------------------------------------------------
         */
+
         $safeSchoolName = preg_replace(
             '/[^A-Za-z0-9_-]+/',
             '_',
@@ -224,31 +221,136 @@ class ProfileController extends Controller
 
         /*
         |--------------------------------------------------------------------------
-        | UPLOAD KE GOOGLE DRIVE
+        | UPLOAD KE GOOGLE DRIVE + AMBIL DRIVE FILE ID
         |--------------------------------------------------------------------------
         */
+
+        $driveFileId = null;
+        $driveService = null;
+
         try {
 
             $fileContent = file_get_contents(
                 $file->getRealPath()
             );
 
-            Storage::disk('google_daftar_ulang')->put(
+            if ($fileContent === false) {
+                throw new \RuntimeException(
+                    'Gagal membaca file upload.'
+                );
+            }
+
+            $disk = Storage::disk('google_daftar_ulang');
+
+            $disk->put(
                 $fileName,
                 $fileContent,
                 'public'
             );
+
+            /*
+             * Adapter Google Drive mengembalikan boolean dari put().
+             * Karena itu kita mengambil ID file yang baru dibuat
+             * melalui Google Drive API berdasarkan nama dan folder.
+             */
+
+            $adapter = $disk->getAdapter();
+
+            $reflection = new \ReflectionClass($adapter);
+            $serviceProperty = $reflection->getProperty('service');
+            $serviceProperty->setAccessible(true);
+
+            $driveService = $serviceProperty->getValue($adapter);
+
+            $folderId = env('GOOGLE_DRIVE_FOLDER_DAFTAR_ULANG');
+
+            if (empty($folderId)) {
+                throw new \RuntimeException(
+                    'Folder Google Drive daftar ulang belum dikonfigurasi.'
+                );
+            }
+
+            $escapedFileName = str_replace(
+                ['\\', "'"],
+                ['\\\\', "\\'"],
+                $fileName
+            );
+
+            $escapedFolderId = str_replace(
+                ['\\', "'"],
+                ['\\\\', "\\'"],
+                $folderId
+            );
+
+            $response = $driveService->files->listFiles([
+                'q' =>
+                    "name = '{$escapedFileName}'"
+                    . " and '{$escapedFolderId}' in parents"
+                    . " and trashed = false",
+                'spaces' => 'drive',
+                'fields' => 'files(id,name,parents,createdTime)',
+                'orderBy' => 'createdTime desc',
+                'pageSize' => 10,
+            ]);
+
+            $files = $response->getFiles();
+
+            if (empty($files)) {
+                throw new \RuntimeException(
+                    'File berhasil diunggah tetapi ID file Google Drive tidak ditemukan.'
+                );
+            }
+
+            $driveFileId = $files[0]->getId();
+
+            if (empty($driveFileId)) {
+                throw new \RuntimeException(
+                    'Google Drive mengembalikan file tanpa ID.'
+                );
+            }
 
         } catch (\Throwable $e) {
 
             Log::error(
                 'Gagal upload dokumen daftar ulang.',
                 [
-                    'unit_id'    => $unitId,
-                    'file_name'  => $fileName,
-                    'error'      => $e->getMessage(),
+                    'unit_id' => $unitId,
+                    'file_name' => $fileName,
+                    'drive_file_id' => $driveFileId,
+                    'error' => $e->getMessage(),
                 ]
             );
+
+            /*
+             * Jika file sudah berhasil dibuat tetapi proses berikutnya
+             * gagal, hapus berdasarkan Drive File ID.
+             */
+            try {
+
+                if ($driveFileId && $driveService) {
+
+                    $driveService->files->delete(
+                        $driveFileId
+                    );
+
+                } else {
+
+                    Storage::disk('google_daftar_ulang')
+                        ->delete($fileName);
+                }
+
+            } catch (\Throwable $deleteException) {
+
+                Log::error(
+                    'Gagal menghapus file daftar ulang setelah upload gagal.',
+                    [
+                        'unit_id' => $unitId,
+                        'file_name' => $fileName,
+                        'drive_file_id' => $driveFileId,
+                        'error' => $deleteException->getMessage(),
+                    ]
+                );
+            }
 
             return back()
                 ->withInput()
@@ -263,14 +365,16 @@ class ProfileController extends Controller
         | SIMPAN RECORD UPLOAD
         |--------------------------------------------------------------------------
         */
+
         try {
 
             $upload = Upload::create([
-                'unit_id'   => $unitId,
-                'type'      => 'daftar_ulang',
-                'category'  => 'Daftar Ulang',
+                'unit_id' => $unitId,
+                'type' => 'daftar_ulang',
+                'category' => 'Daftar Ulang',
                 'file_path' => $fileName,
-                'status'    => 'pending',
+                'drive_file_id' => $driveFileId,
+                'status' => 'pending',
             ]);
 
         } catch (\Throwable $e) {
@@ -279,16 +383,30 @@ class ProfileController extends Controller
              * Jika DB gagal, hapus file dari Google Drive
              * agar tidak meninggalkan file yatim.
              */
+
             try {
-                Storage::disk('google_daftar_ulang')
-                    ->delete($fileName);
+
+                if ($driveFileId && $driveService) {
+
+                    $driveService->files->delete(
+                        $driveFileId
+                    );
+
+                } else {
+
+                    Storage::disk('google_daftar_ulang')
+                        ->delete($fileName);
+                }
+
             } catch (\Throwable $deleteException) {
 
                 Log::error(
                     'Gagal menghapus file daftar ulang setelah DB gagal.',
                     [
+                        'unit_id' => $unitId,
                         'file_name' => $fileName,
-                        'error'     => $deleteException->getMessage(),
+                        'drive_file_id' => $driveFileId,
+                        'error' => $deleteException->getMessage(),
                     ]
                 );
             }
@@ -296,9 +414,10 @@ class ProfileController extends Controller
             Log::error(
                 'Gagal menyimpan record daftar ulang.',
                 [
-                    'unit_id'    => $unitId,
-                    'file_name'  => $fileName,
-                    'error'      => $e->getMessage(),
+                    'unit_id' => $unitId,
+                    'file_name' => $fileName,
+                    'drive_file_id' => $driveFileId,
+                    'error' => $e->getMessage(),
                 ]
             );
 
@@ -315,6 +434,7 @@ class ProfileController extends Controller
         | LOG
         |--------------------------------------------------------------------------
         */
+
         $this->logUnitActivity(
             'daftar_ulang_upload',
             'profile',
@@ -322,6 +442,7 @@ class ProfileController extends Controller
             [
                 'upload_id' => $upload->id,
                 'file_name' => $fileName,
+                'drive_file_id' => $driveFileId,
             ]
         );
 

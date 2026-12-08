@@ -28,7 +28,7 @@
                 <h4>Ikuti Kami</h4>
                 <div class="social-links">
                     <a href="https://instagram.com/sailandhuntchapter_1" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                    <a href="mailto:SailAndHunt.13@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="mailto:sailandhunt.13@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                     <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
                     <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
                 </div>

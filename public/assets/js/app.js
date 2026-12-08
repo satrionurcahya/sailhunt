@@ -28,27 +28,6 @@ function navbarScroll() {
 window.addEventListener("scroll", navbarScroll);
 
 /* =========================================================
-   MOBILE MENU
-   ========================================================= */
-const navToggle = $(".nav-toggle");
-const navMenu = $(".nav-menu");
-
-if (navToggle) {
-    navToggle.addEventListener("click", () => {
-        navMenu.classList.toggle("show");
-    });
-}
-
-/* =========================================================
-   CLOSE MENU AFTER CLICK
-   ========================================================= */
-$$(".nav-menu a").forEach((item) => {
-    item.addEventListener("click", () => {
-        navMenu.classList.remove("show");
-    });
-});
-
-/* =========================================================
    SMOOTH SCROLL
    ========================================================= */
 $$('a[href^="#"]').forEach((anchor) => {
@@ -237,19 +216,6 @@ style.innerHTML = `
 @keyframes ripple {
     from { transform: scale(0); opacity: 1; }
     to { transform: scale(4); opacity: 0; }
-}
-.nav-menu.show {
-    display: flex;
-    position: absolute;
-    left: 20px;
-    right: 20px;
-    top: 85px;
-    background: #0D4A85;
-    padding: 20px;
-    border-radius: 20px;
-    flex-direction: column;
-    box-shadow: 0 25px 60px rgba(0,0,0,.25);
-    animation: fadeIn .3s;
 }
 `;
 document.head.appendChild(style);

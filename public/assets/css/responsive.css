@@ -961,3 +961,106 @@
     }
 
 }
+
+/* =========================================================
+   MOBILE/TABLET NAVBAR DROPDOWN - FINAL
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    /*
+     * Panel menu utama
+     */
+    .nav-menu.show {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        overflow: visible !important;
+        max-height: none !important;
+        height: auto !important;
+    }
+
+    /*
+     * Dropdown menjadi bagian normal dari
+     * alur menu mobile/tablet.
+     */
+    .nav-dropdown {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        position: relative !important;
+    }
+
+    /*
+     * Tombol Download
+     */
+    .nav-dropdown-toggle {
+        width: 100% !important;
+        flex: 0 0 auto !important;
+    }
+
+    /*
+     * Kondisi awal: tersembunyi.
+     */
+    .nav-dropdown-menu {
+        display: none !important;
+        position: static !important;
+
+        width: 100% !important;
+        min-width: 0 !important;
+
+        margin: 4px 0 0 !important;
+        padding: 6px !important;
+
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+
+        height: auto !important;
+        max-height: none !important;
+
+        overflow: visible !important;
+
+        background: rgba(0, 0, 0, 0.12) !important;
+        border-radius: 10px !important;
+        box-shadow: none !important;
+
+        box-sizing: border-box !important;
+    }
+
+    /*
+     * Kondisi terbuka.
+     */
+    .nav-dropdown.open > .nav-dropdown-menu {
+        display: block !important;
+    }
+
+    /*
+     * Isi dropdown.
+     */
+    .nav-dropdown-menu .dropdown-category,
+    .nav-dropdown-menu .dropdown-divider,
+    .nav-dropdown-menu a {
+        position: relative !important;
+    }
+
+    .nav-dropdown-menu a {
+        display: flex !important;
+        width: 100% !important;
+        min-height: 42px !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+}
+
+/* =========================================================
+   DOWNLOAD DROPDOWN - PANAH TETAP MENGARAH KE BAWAH
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .nav-dropdown.open .nav-dropdown-toggle i:last-child {
+        transform: rotate(0deg) !important;
+    }
+}

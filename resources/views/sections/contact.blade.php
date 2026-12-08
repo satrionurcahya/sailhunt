@@ -45,8 +45,8 @@
                 <div class="contact-other">
                     <h3><i class="fas fa-address-book"></i> Kontak Lainnya</h3>
                     <div class="other-list">
-                        <a href="mailto:SailAndHunt.13@gmail.com" class="other-item">
-                            <i class="fas fa-envelope"></i> SailAndHunt.13@gmail.com
+                        <a href="mailto:sailandhunt.13@gmail.com" class="other-item">
+                            <i class="fas fa-envelope"></i> sailandhunt.13@gmail.com
                         </a>
                         <a href="https://instagram.com/sailandhuntchapter_1" target="_blank" class="other-item">
                             <i class="fab fa-instagram"></i> @sailandhuntchapter_1

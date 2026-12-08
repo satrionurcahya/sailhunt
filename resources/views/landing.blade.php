@@ -1,18 +1,38 @@
 @extends('layouts.landing')
 
 @section('content')
+
+    {{-- =====================================================
+         NAVBAR
+         ===================================================== --}}
     @include('partials.navbar')
 
-    @include('sections.hero')
-    @include('partials.countdown')
-    @include('sections.about')
-    @include('sections.why')
-    @include('sections.timeline')
-    @include('sections.competition')
-    @include('sections.prize')
-    @include('sections.sponsor')
-    @include('sections.faq')
-    @include('sections.contact')
 
+    {{-- =====================================================
+         PENGUMUMAN
+         ===================================================== --}}
+    <main class="announcement-page">
+
+        <section class="announcement-section">
+
+            <div class="announcement-container">
+
+                <img
+                    src="{{ asset('assets/images/pengumuman-sail-hunt.png') }}"
+                    alt="Pengumuman Sail & Hunt Chapter I"
+                    class="announcement-image"
+                >
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    {{-- =====================================================
+         FOOTER
+         ===================================================== --}}
     @include('partials.footer')
+
 @endsection

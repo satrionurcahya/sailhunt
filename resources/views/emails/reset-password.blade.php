@@ -130,7 +130,7 @@
         <div class="footer">
             <p>
                 &copy; {{ date('Y') }} Sail & Hunt Chapter I •
-                <a href="mailto:SailAndHunt.13@gmail.com">SailAndHunt.13@gmail.com</a>
+                <a href="mailto:sailandhunt.13@gmail.com">sailandhunt.13@gmail.com</a>
             </p>
         </div>
     </div>

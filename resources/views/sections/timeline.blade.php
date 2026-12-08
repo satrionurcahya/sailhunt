@@ -16,7 +16,10 @@
                         <i class="fas fa-user-plus"></i>
                     </div>
                     <div class="tm-card">
-                        <span class="tm-date">27 Juli – 22 September 2026</span>
+                        <span class="tm-date">
+                            <del>27 Juli – 22 September 2026</del>
+                            <strong>27 Juli – 24 September 2026</strong>
+                        </span>
                         <h3>Pendaftaran & Daftar Ulang</h3>
                         <p>Pendaftaran daring melalui website resmi. Peserta wajib mengunggah bukti anggota PMR aktif (Surat Keterangan/Kartu Pelajar/Kartu Anggota).</p>
                     </div>
@@ -28,7 +31,10 @@
                         <i class="fas fa-chalkboard-user"></i>
                     </div>
                     <div class="tm-card">
-                        <span class="tm-date">5 September 2026</span>
+                        <span class="tm-date">
+                            <del>5 September 2026</del>
+                            <strong>12 September 2026</strong>
+                        </span>
                         <h3>Technical Meeting</h3>
                         <p>Hybrid (luring di SMAN 27 Bandung & daring). Pukul 09.00 WIB – selesai.</p>
                     </div>
