@@ -9,7 +9,7 @@
 
 
     {{-- =====================================================
-         PENGUMUMAN
+         HALAMAN MAINTENANCE SAIL & HUNT
          ===================================================== --}}
     <main class="announcement-page">
 
@@ -18,8 +18,8 @@
             <div class="announcement-container">
 
                 <img
-                    src="{{ asset('assets/images/pengumuman-sail-hunt.png') }}"
-                    alt="Pengumuman Sail & Hunt Chapter I"
+                    src="{{ asset('assets/images/maintenance-sail-hunt.png') }}"
+                    alt="Informasi Maintenance Sail & Hunt Chapter I"
                     class="announcement-image"
                 >
 

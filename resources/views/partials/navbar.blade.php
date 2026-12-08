@@ -54,7 +54,6 @@
                         📄 Dokumen Publik
                     </span>
 
-
                     <a href="{{ route('download.show', 'juklak-juknis') }}">
                         <i class="fas fa-book"></i>
                         Juklak &amp; Juknis
@@ -82,12 +81,6 @@
                     </span>
 
 
-                    <a href="{{ route('download.show', 'surat-rekomendasi') }}">
-                        <i class="fas fa-file-pdf"></i>
-                        Surat Rekomendasi
-                    </a>
-
-
                     <a href="{{ route('download.show', 'kartu-pp') }}">
                         <i class="fas fa-id-card"></i>
                         Kartu PP
@@ -95,14 +88,8 @@
 
 
                     <a href="{{ route('download.show', 'kartu-pk') }}">
-                        <i class="fas fa-id-card"></i>
-                        Kartu PK
-                    </a>
-
-
-                    <a href="{{ route('download.show', 'surat-undangan') }}">
-                        <i class="fas fa-envelope"></i>
-                        Surat Undangan
+                        <i class="fas fa-file-lines"></i>
+                        Catatan PK
                     </a>
 
                 </div>
@@ -138,6 +125,7 @@
                         <i class="fas fa-right-from-bracket"></i>
                         <span>Keluar</span>
                     </button>
+
                 </form>
 
             @else
